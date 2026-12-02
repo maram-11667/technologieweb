@@ -1,0 +1,26 @@
+<h1>{{ doctor.get_full_name|default:doctor.username }}</h1>
+<p>Nom d'utilisateur : {{ doctor.username }}</p>
+<p>Numéro d'inscription : {{ doctor.license_number }}</p>
+<p>Téléphone : {{ doctor.phone }}</p>
+
+<h2>Spécialités</h2>
+<ul>
+    {% for specialty in doctor.specialties.all %}
+        <li>{{ specialty.name }}</li>
+    {% empty %}
+        <li>Aucune spécialité renseignée.</li>
+    {% endfor %}
+</ul>
+
+<h2>Rendez-vous et patients</h2>
+<ul>
+    {% for appointment in doctor.appointments.all %}
+        <li>
+            {{ appointment.appointment_date }} — {{ appointment.get_status_display }}
+            — {{ appointment.patient.get_full_name|default:appointment.patient.username }}
+            ({{ appointment.patient.phone }})
+        </li>
+    {% empty %}
+        <li>Aucun rendez-vous.</li>
+    {% endfor %}
+</ul>

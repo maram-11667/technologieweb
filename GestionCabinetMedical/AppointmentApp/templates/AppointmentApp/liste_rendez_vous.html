@@ -1,0 +1,13 @@
+<h1>Rendez-vous : {{ status }}</h1>
+<ul>
+    {% for appointment in appointments %}
+        <li>
+            {{ appointment.appointment_date }} —
+            {{ appointment.doctor.username }} —
+            {{ appointment.patient.get_full_name|default:appointment.patient.username }} —
+            {{ appointment.get_status_display }}
+        </li>
+    {% empty %}
+        <li>Aucun rendez-vous pour ce statut.</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,7 @@
+<h1>Modifier le rendez-vous</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+<a href="{% url 'Account:mes_rdv' view.kwargs.patient_id %}">Retour aux rendez-vous</a>
